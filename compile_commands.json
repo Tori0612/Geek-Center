@@ -1,0 +1,192 @@
+[
+  {
+    "file": "src/ui.c",
+    "arguments": [
+      "/usr/bin/gcc",
+      "-Wall",
+      "-Wextra",
+      "-g",
+      "-O0",
+      "-MMD",
+      "-MP",
+      "-I./include",
+      "-c",
+      "src/ui.c",
+      "-o",
+      "build/obj/ui.o"
+    ],
+    "directory": "/home/tori/Estudos/CompSci/ip/prova",
+    "output": "build/obj/ui.o"
+  },
+  {
+    "file": "src/clientes_t.c",
+    "arguments": [
+      "/usr/bin/gcc",
+      "-Wall",
+      "-Wextra",
+      "-g",
+      "-O0",
+      "-MMD",
+      "-MP",
+      "-I./include",
+      "-c",
+      "src/clientes_t.c",
+      "-o",
+      "build/obj/clientes_t.o"
+    ],
+    "directory": "/home/tori/Estudos/CompSci/ip/prova",
+    "output": "build/obj/clientes_t.o"
+  },
+  {
+    "file": "src/estoque.c",
+    "arguments": [
+      "/usr/bin/gcc",
+      "-Wall",
+      "-Wextra",
+      "-g",
+      "-O0",
+      "-MMD",
+      "-MP",
+      "-I./include",
+      "-c",
+      "src/estoque.c",
+      "-o",
+      "build/obj/estoque.o"
+    ],
+    "directory": "/home/tori/Estudos/CompSci/ip/prova",
+    "output": "build/obj/estoque.o"
+  },
+  {
+    "file": "src/main.c",
+    "arguments": [
+      "/usr/bin/gcc",
+      "-Wall",
+      "-Wextra",
+      "-g",
+      "-O0",
+      "-MMD",
+      "-MP",
+      "-I./include",
+      "-c",
+      "src/main.c",
+      "-o",
+      "build/obj/main.o"
+    ],
+    "directory": "/home/tori/Estudos/CompSci/ip/prova",
+    "output": "build/obj/main.o"
+  },
+  {
+    "file": "src/cliente.c",
+    "arguments": [
+      "/usr/bin/gcc",
+      "-Wall",
+      "-Wextra",
+      "-g",
+      "-O0",
+      "-MMD",
+      "-MP",
+      "-I./include",
+      "-c",
+      "src/cliente.c",
+      "-o",
+      "build/obj/cliente.o"
+    ],
+    "directory": "/home/tori/Estudos/CompSci/ip/prova",
+    "output": "build/obj/cliente.o"
+  },
+  {
+    "file": "src/arena.c",
+    "arguments": [
+      "/usr/bin/gcc",
+      "-Wall",
+      "-Wextra",
+      "-g",
+      "-O0",
+      "-MMD",
+      "-MP",
+      "-I./include",
+      "-c",
+      "src/arena.c",
+      "-o",
+      "build/obj/arena.o"
+    ],
+    "directory": "/home/tori/Estudos/CompSci/ip/prova",
+    "output": "build/obj/arena.o"
+  },
+  {
+    "file": "src/utils.c",
+    "arguments": [
+      "/usr/bin/gcc",
+      "-Wall",
+      "-Wextra",
+      "-g",
+      "-O0",
+      "-MMD",
+      "-MP",
+      "-I./include",
+      "-c",
+      "src/utils.c",
+      "-o",
+      "build/obj/utils.o"
+    ],
+    "directory": "/home/tori/Estudos/CompSci/ip/prova",
+    "output": "build/obj/utils.o"
+  },
+  {
+    "file": "src/compra.c",
+    "arguments": [
+      "/usr/bin/gcc",
+      "-Wall",
+      "-Wextra",
+      "-g",
+      "-O0",
+      "-MMD",
+      "-MP",
+      "-I./include",
+      "-c",
+      "src/compra.c",
+      "-o",
+      "build/obj/compra.o"
+    ],
+    "directory": "/home/tori/Estudos/CompSci/ip/prova",
+    "output": "build/obj/compra.o"
+  },
+  {
+    "file": "src/produto.c",
+    "arguments": [
+      "/usr/bin/gcc",
+      "-Wall",
+      "-Wextra",
+      "-g",
+      "-O0",
+      "-MMD",
+      "-MP",
+      "-I./include",
+      "-c",
+      "src/produto.c",
+      "-o",
+      "build/obj/produto.o"
+    ],
+    "directory": "/home/tori/Estudos/CompSci/ip/prova",
+    "output": "build/obj/produto.o"
+  },
+  {
+    "file": "src/loja.c",
+    "arguments": [
+      "/usr/bin/gcc",
+      "-Wall",
+      "-Wextra",
+      "-g",
+      "-O0",
+      "-MMD",
+      "-MP",
+      "-I./include",
+      "-c",
+      "src/loja.c",
+      "-o",
+      "build/obj/loja.o"
+    ],
+    "directory": "/home/tori/Estudos/CompSci/ip/prova",
+    "output": "build/obj/loja.o"
+  }
+]
