@@ -19,25 +19,6 @@
     "output": "build/obj/ui.o"
   },
   {
-    "file": "src/clientes_t.c",
-    "arguments": [
-      "/usr/bin/gcc",
-      "-Wall",
-      "-Wextra",
-      "-g",
-      "-O0",
-      "-MMD",
-      "-MP",
-      "-I./include",
-      "-c",
-      "src/clientes_t.c",
-      "-o",
-      "build/obj/clientes_t.o"
-    ],
-    "directory": "/home/tori/Estudos/CompSci/ip/prova",
-    "output": "build/obj/clientes_t.o"
-  },
-  {
     "file": "src/estoque.c",
     "arguments": [
       "/usr/bin/gcc",
@@ -112,6 +93,25 @@
     ],
     "directory": "/home/tori/Estudos/CompSci/ip/prova",
     "output": "build/obj/arena.o"
+  },
+  {
+    "file": "src/tabela_clientes.c",
+    "arguments": [
+      "/usr/bin/gcc",
+      "-Wall",
+      "-Wextra",
+      "-g",
+      "-O0",
+      "-MMD",
+      "-MP",
+      "-I./include",
+      "-c",
+      "src/tabela_clientes.c",
+      "-o",
+      "build/obj/tabela_clientes.o"
+    ],
+    "directory": "/home/tori/Estudos/CompSci/ip/prova",
+    "output": "build/obj/tabela_clientes.o"
   },
   {
     "file": "src/utils.c",

@@ -1,5 +1,5 @@
-#ifndef CLIENTES_T_H
-#define CLIENTES_T_H
+#ifndef TABELA_CLIENTES_H
+#define TABELA_CLIENTES_H
 
 #include "base.h"
 #include "cliente.h"
@@ -17,5 +17,6 @@ Cliente tabela_clientes_buscar_nome(TabelaClientes tbl, const char *nome);
 Cliente tabela_clientes_get(TabelaClientes tbl, u16 index);
 u16 tabela_clientes_qtd(TabelaClientes tbl);
 void tabela_clientes_listar(TabelaClientes tbl);
+u16 tabela_clientes_filtrar_nome(TabelaClientes tbl, const char *termo, Cliente out[MAX_CLIENTES]);
 
 #endif

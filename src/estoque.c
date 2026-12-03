@@ -5,7 +5,7 @@
 #include <string.h>
 
 struct estoque_type {
-    Produto itens[MAX_PRODUTOS];
+    Produto produtos[MAX_PRODUTOS];
     u16 qtd;
     u16 next_id;
 };
@@ -30,19 +30,19 @@ bool estoque_inserir(
     utils_gerar_id(novo_id, &est->next_id);
 
     Produto p = produto_criar(arena, novo_id, nome, tipo, valor, desc);
-    est->itens[est->qtd++] = p;
+    est->produtos[est->qtd++] = p;
     return true;
 }
 
 Produto estoque_get(Estoque est, u16 index) {
     if (index >= est->qtd) return NULL;
-    return est->itens[index];
+    return est->produtos[index];
 }
 
 Produto estoque_buscar_id(Estoque est, const char *id) {
     for (u16 i = 0; i < est->qtd; i++) {
-        Produto p = est->itens[i];
-        if (produto_status(p) == ATIVO &&
+        Produto p = est->produtos[i];
+        if (produto_status(p) == P_ATIVO &&
                 strcmp(produto_id(p), id) == 0) {
                     return p;
         }
@@ -52,8 +52,8 @@ Produto estoque_buscar_id(Estoque est, const char *id) {
 
 Produto estoque_buscar_nome(Estoque est, const char *nome) {
     for (u16 i = 0; i < est->qtd; i++) {
-        Produto p = est->itens[i];
-        if (produto_status(p) == ATIVO &&
+        Produto p = est->produtos[i];
+        if (produto_status(p) == P_ATIVO &&
                 strcmp(produto_nome(p), nome) == 0) {
                     return p;
         }
@@ -61,25 +61,41 @@ Produto estoque_buscar_nome(Estoque est, const char *nome) {
     return NULL;
 }
 
+u16 estoque_filtrar_nome(Estoque est, const char *termo, Produto out[MAX_PRODUTOS]) {
+    u16 count = 0;
+    for (u16 i = 0; i < est->qtd; i++) {
+        Produto p = est->produtos[i];
+        if (produto_status(p) == P_ATIVO &&
+                utils_str_contains_icase(produto_nome(p), termo)) {
+            out[count++] = p;
+        }
+    }
+    return count;
+}
+
 u16 estoque_qtd(Estoque est) {
     return est->qtd;
 }
 
 void estoque_listar(Estoque est) {
-    printf("===-=== Estoque ===-===\n");
+    printf("\n=== Estoque ===\n");
+    printf("+-------+--------------------------------+---------------+---------------+\n");
+    printf("| ID    | Nome                           | Tipo          | Valor         |\n");
+    printf("+-------+--------------------------------+---------------+---------------+\n");
     for (u16 i = 0; i < est->qtd; i++) {
-        Produto p = est->itens[i];
-        if (produto_status(p) == ATIVO) {
+        Produto p = est->produtos[i];
+        if (produto_status(p) == P_ATIVO) {
             produto_print(p);
         }
     }
+    printf("+-------+--------------------------------+---------------+---------------+\n");
 }
 
 bool estoque_remover(Estoque est, const char *id) {
     Produto p = estoque_buscar_id(est, id);
     if (!p) return false;
 
-    produto_set_status(p, INATIVO);
+    produto_set_status(p, P_INATIVO);
 
     return true;
 }

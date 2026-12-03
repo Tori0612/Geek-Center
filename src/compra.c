@@ -22,7 +22,5 @@ Compra compra_criar(Arena arena, const char id[6], const char id_cliente[6], con
 }
 
 const char *compra_id(Compra c) { return c->ID; }
-
 const char *compra_id_cliente(Compra c) { return c->ID_Cliente; }
-
 const char *compra_id_produto(Compra c) { return c->ID_Produto; }

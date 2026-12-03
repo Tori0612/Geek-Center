@@ -5,7 +5,7 @@
 #include <stdbool.h>
 
 typedef enum { AF, HQ, POSTER, LIVRO, FILME } TipoProduto;
-typedef enum { ATIVO = 1, INATIVO = 0 } StatusProduto;
+typedef enum { P_ATIVO = 1, P_INATIVO = 0 } StatusProduto;
 
 typedef struct produto_type *Produto;
 

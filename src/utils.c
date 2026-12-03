@@ -16,13 +16,19 @@ void utils_gerar_id(char out[6], u16 *counter) {
     snprintf(out, 6, "%05u", raw);
 }
 
-u16 utils_read_line(char str[], int n) {
-    int ch, i = 0;
-    while (isspace(ch = getchar()));
-    while (ch != '\n' && ch != EOF) {
-        if (i < n) str[i++] = ch;
-        ch = getchar();
+bool utils_str_contains_icase(const char* haystack, const char* needle) {
+    if (!*needle) return true;
+
+    for (const char* h = haystack; *h; h++) {
+        const char* h_it = h;
+        const char* n_it= needle;
+        while (*h_it && *n_it &&
+                tolower((unsigned char)*h_it) == tolower((unsigned char)*n_it)) {
+            h_it++;
+            n_it++;
+        }
+        if (*n_it == '\0') return true;
     }
-    str[i] = '\0';
-    return i;
+    return false;
 }
+

@@ -36,7 +36,7 @@ Produto produto_criar(
 
     p->Tipo = tipo;
     p->Valor = valor;
-    p->Status = ATIVO;
+    p->Status = P_ATIVO;
 
     return p;
 }
@@ -68,7 +68,6 @@ void produto_set_status(Produto p, StatusProduto status) {
 }
 
 void produto_print(Produto p) {
-    printf("[%s] %s (%s) - R$ %.2f\n",
+    printf("| %-5s | %-30.30s | %-13s | R$ %10.2f |\n",
             p->ID, p->Nome, TIPO_STR[p->Tipo], p->Valor);
-    printf("          %s\n", p->Descricao);
 }

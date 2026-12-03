@@ -1,7 +1,7 @@
 #include "loja.h"
 #include "base.h"
 #include "cliente.h"
-#include "clientes_t.h"
+#include "tabela_clientes.h"
 #include "compra.h"
 #include "estoque.h"
 #include "produto.h"
@@ -38,21 +38,38 @@ static int cmp_relatorio_produto_receita(const void *a, const void *b) {
     return (pb->qtd_vendas > pa->qtd_vendas) - (pb->qtd_vendas < pa->qtd_vendas);
 }
 
-static int cmp_relatorio_produto_alfabeto(const void *a, const void *b) {
+static int cmp_relatorio_produto_nome(const void *a, const void *b) {
     const RelatorioProduto *pa = (const RelatorioProduto *)a;
     const RelatorioProduto *pb = (const RelatorioProduto *)b;
 
     return strcmp(produto_nome(pa->produto), produto_nome(pb->produto));
 }
 
-static int cmp_relatorio_cliente(const void *a, const void *b) {
-    const RelatorioCliente *pa = (const RelatorioCliente *)a;
-    const RelatorioCliente *pb = (const RelatorioCliente *)b;
+static int cmp_relatorio_cliente_compras(const void *a, const void *b) {
+    const RelatorioCliente *ca = (const RelatorioCliente *)a;
+    const RelatorioCliente *cb = (const RelatorioCliente *)b;
 
-    if (pb->qtd_compras != pa->qtd_compras) {
-        return (pb->qtd_compras > pa->qtd_compras) - (pb->qtd_compras < pa->qtd_compras);
+    if (cb->qtd_compras != ca->qtd_compras) {
+        return (cb->qtd_compras > ca->qtd_compras) - (cb->qtd_compras < ca->qtd_compras);
     }
-    return (pb->total_gasto > pa->total_gasto) - (pb->total_gasto < pa->total_gasto);
+    return (cb->total_gasto > ca->total_gasto) - (cb->total_gasto < ca->total_gasto);
+}
+
+static int cmp_relatorio_cliente_gastos(const void *a, const void *b) {
+    const RelatorioCliente *ca = (const RelatorioCliente *)a;
+    const RelatorioCliente *cb = (const RelatorioCliente *)b;
+
+    if (cb->total_gasto != ca->total_gasto) {
+        return (cb->total_gasto > ca->total_gasto) - (cb->total_gasto < ca->total_gasto);
+    }
+    return (cb->qtd_compras > ca->qtd_compras) - (cb->qtd_compras < ca->qtd_compras);
+}
+
+static int cmp_relatorio_cliente_nome(const void *a, const void *b) {
+    const RelatorioCliente *ca = (const RelatorioCliente *)a;
+    const RelatorioCliente *cb = (const RelatorioCliente *)b;
+
+    return strcmp(cliente_nome(ca->cliente), cliente_nome(cb->cliente));
 }
 
 Produto loja_recomendar_produto(Loja loja, const char* id_cliente) {
@@ -92,14 +109,38 @@ Produto loja_recomendar_produto(Loja loja, const char* id_cliente) {
     return NULL;
 }
 
-u16 loja_relatorio_produtos(Loja loja, RelatorioProduto out[MAX_PRODUTOS], f64 *receita_geral, Sorting sorting) {
+Compra loja_buscar_compra_id(Loja loja, const char* id_compra) {
+    for (u16 i = 0; i < loja->qtd_compras; i++) {
+        Compra c = loja->compras[i];
+        if (strcmp(compra_id(c), id_compra) == 0) {
+            return c;
+        }
+    }
+    return NULL;
+}
+
+u16 loja_filtrar_compras(Loja loja, const char* id_cliente, const char* id_produto, Compra out[MAX_COMPRAS]) {
+    u16 count = 0;
+    for (u16 i = 0; i < loja->qtd_compras; i++) {
+        Compra c = loja->compras[i];
+        bool match_cli = (id_cliente == NULL) || (strcmp(compra_id_cliente(c), id_cliente) == 0);
+        bool match_prod = (id_produto == NULL) || (strcmp(compra_id_produto(c), id_produto) == 0);
+
+        if (match_cli && match_prod) {
+            out[count++] = c;
+        }
+    }
+    return count;
+}
+
+u16 loja_relatorio_produtos(Loja loja, RelatorioProduto out[MAX_PRODUTOS], f64 *receita_geral, SortingProdutos sorting) {
     u16 n = 0;
     *receita_geral = 0.0;
 
     u16 total_est = estoque_qtd(loja->estoque);
     for (u16 i = 0; i < total_est; i++) {
         Produto p = estoque_get(loja->estoque, i);
-        if (produto_status(p) == ATIVO) {
+        if (produto_status(p) == P_ATIVO) {
             out[n++] = (RelatorioProduto){ .produto = p, .qtd_vendas = 0, .receita_total = 0.0 };
         }
     }
@@ -120,41 +161,43 @@ u16 loja_relatorio_produtos(Loja loja, RelatorioProduto out[MAX_PRODUTOS], f64 *
     switch (sorting) {
         case VENDAS: qsort(out, n, sizeof(RelatorioProduto), cmp_relatorio_produto_vendas); break;
         case RECEITA: qsort(out, n, sizeof(RelatorioProduto), cmp_relatorio_produto_receita); break;
-        case NOME: qsort(out, n, sizeof(RelatorioProduto), cmp_relatorio_produto_alfabeto); break;
+        case NOME: qsort(out, n, sizeof(RelatorioProduto), cmp_relatorio_produto_nome); break;
     }
     return n;
 }
 
-u16 loja_relatorio_clientes(Loja loja, RelatorioCliente out[MAX_CLIENTES], f64 *total_gasto, Sorting sorting) {
+u16 loja_relatorio_clientes(Loja loja, RelatorioCliente out[MAX_CLIENTES], SortingClientes sorting) {
     u16 n = 0;
-    *total_gasto = 0.0;
 
     u16 total_cli = tabela_clientes_qtd(loja->clientes);
     for (u16 i = 0; i < total_cli; i++) {
-        Produto p = estoque_get(loja->estoque, i);
         Cliente c = tabela_clientes_get(loja->clientes, i);
-        if (produto_status(p) == ATIVO) {
-            out[n++] = (RelatorioProduto){ .produto = p, .qtd_vendas = 0, .receita_total = 0.0 };
+        if (cliente_status(c) == C_ATIVO) {
+            out[n++] = (RelatorioCliente){ .cliente = c, .qtd_compras = 0, .total_gasto = 0.0 };
         }
     }
 
     for (u16 i = 0; i < loja->qtd_compras; i++) {
-        const char *pid = compra_id_produto(loja->compras[i]);
+        Compra comp = loja->compras[i];
+        const char *cid = compra_id_cliente(comp);
+        const char *pid = compra_id_produto(comp);
+
         for (u16 j = 0; j < n; j++) {
-            if (strcmp(produto_id(out[j].produto), pid) == 0) {
-                f64 preco = produto_valor(out[j].produto);
-                out[j].qtd_vendas++;
-                out[j].receita_total += preco;
-                *receita_geral += preco;
+            if (strcmp(cliente_id(out[j].cliente), cid) == 0) {
+                Produto p = estoque_buscar_id(loja->estoque, pid);
+                f64 preco = p ? produto_valor(p) : 0.0;
+
+                out[j].qtd_compras++;
+                out[j].total_gasto += preco;
                 break;
             }
         }
     }
 
     switch (sorting) {
-        case VENDAS: qsort(out, n, sizeof(RelatorioProduto), cmp_relatorio_produto_vendas); break;
-        case RECEITA: qsort(out, n, sizeof(RelatorioProduto), cmp_relatorio_produto_receita); break;
-        case NOME: qsort(out, n, sizeof(RelatorioProduto), cmp_relatorio_produto_alfabeto); break;
+        case VENDAS: qsort(out, n, sizeof(RelatorioCliente), cmp_relatorio_cliente_compras); break;
+        case RECEITA: qsort(out, n, sizeof(RelatorioCliente), cmp_relatorio_cliente_gastos); break;
+        case NOME: qsort(out, n, sizeof(RelatorioCliente), cmp_relatorio_cliente_nome); break;
     }
     return n;
 }
@@ -183,7 +226,7 @@ bool loja_registrar_compra(Loja loja, Arena arena, const char *id_cliente, const
     if (loja->qtd_compras >= MAX_COMPRAS) return false;
     Cliente c = tabela_clientes_buscar_id(loja->clientes, id_cliente);
     Produto p = estoque_buscar_id(loja->estoque, id_produto);
-    if (!c || !p || produto_status(p) != ATIVO) return false;
+    if (!c || !p || produto_status(p) != P_ATIVO) return false;
     char novo_id[6];
     utils_gerar_id(novo_id, &loja->next_compra_id);
 

@@ -2,10 +2,11 @@
 #define LOJA_H
 
 #include "base.h"
-#include "clientes_t.h"
+#include "tabela_clientes.h"
 #include "estoque.h"
 #include "produto.h"
 #include "cliente.h"
+#include "compra.h"
 #include <stdbool.h>
 
 #define MAX_COMPRAS 200
@@ -33,7 +34,8 @@ typedef struct {
     f64 total_gasto;
 } RelatorioCliente;
 
-typedef enum { VENDAS, RECEITA, NOME } Sorting;
+typedef enum { VENDAS, RECEITA, NOME } SortingProdutos;
+typedef enum { COMPRAS, GASTOS, C_NOME } SortingClientes;
 
 Loja loja_criar(Arena arena);
 bool loja_popular_demo(Loja loja, Arena arena);
@@ -44,8 +46,11 @@ TabelaClientes loja_clientes(Loja l);
 bool loja_registrar_compra(Loja loja, Arena arena, const char* id_cliente, const char* id_produto);
 Produto loja_recomendar_produto(Loja loja, const char* id_cliente);
 
-u16 loja_relatorio_produtos(Loja loja, RelatorioProduto out[MAX_PRODUTOS], f64 *receita_geral, Sorting sorting);
-u16 loja_relatorio_clientes(Loja loja, RelatorioCliente out[MAX_CLIENTES], f64 *total_gasto, Sorting sorting);
+Compra loja_buscar_compra_id(Loja loja, const char* id_compra);
+u16 loja_filtrar_compras(Loja loja, const char* id_cliente, const char* id_produto, Compra out[MAX_COMPRAS]);
+
+u16 loja_relatorio_produtos(Loja loja, RelatorioProduto out[MAX_PRODUTOS], f64 *receita_geral, SortingProdutos sorting);
+u16 loja_relatorio_clientes(Loja loja, RelatorioCliente out[MAX_CLIENTES], SortingClientes sorting);
 
 const char *loja_compras(Loja l);
 

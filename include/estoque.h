@@ -15,6 +15,7 @@ bool estoque_remover(Estoque est, const char *id);
 Produto estoque_get(Estoque est, u16 index);
 Produto estoque_buscar_id(Estoque est, const char *id);
 Produto estoque_buscar_nome(Estoque est, const char *nome);
+u16 estoque_filtrar_nome(Estoque est, const char *termo, Produto out[MAX_PRODUTOS]);
 u16 estoque_qtd(Estoque est);
 void estoque_listar(Estoque est);
 
