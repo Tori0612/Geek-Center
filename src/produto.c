@@ -7,11 +7,11 @@
 #define DESC_SIZE 100
 
 struct produto_type {
-    char ID[ID_SIZE]; //6 (5 + null [\0])
-    char Nome[NOME_SIZE]; //30
+    char ID[ID_SIZE];
+    char Nome[NOME_SIZE];
     TipoProduto Tipo;
     f64 Valor;
-    char Descricao[DESC_SIZE]; //100
+    char Descricao[DESC_SIZE];
     StatusProduto Status;
 };
 
